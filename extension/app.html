@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Download · Download</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="app.html" aria-label="Social Download home"><img src="icons/48.png" alt=""><span>Social Download<span class="brand-dot">.</span></span></a><button id="connection" class="connection" title="Check the local helper"><i></i><span>Connecting…</span></button></header>
+  <main class="workspace">
+    <section class="heading" id="download"><h1>Download online videos and posts</h1><p>Supported sites: Vimeo, Reddit, X, YouTube, Instagram and TikTok.</p></section>
+    <div id="alert" class="alert" role="alert" hidden><span id="alert-text"></span><button id="retry" type="button">Retry</button><button id="dismiss-alert" aria-label="Dismiss alert">×</button></div>
+    <section class="download-panel" aria-label="New download">
+      <section class="form-section source-section" aria-labelledby="source-heading">
+        <div class="section-heading"><h2 id="source-heading">Media link</h2><button id="use-tab" class="text-button">Use open tab ↗</button></div>
+        <label class="sr-only" for="url">Media link</label><div class="url-row"><input id="url" type="url" placeholder="Paste a video or post link" spellcheck="false" autocomplete="off"><button id="analyze" class="secondary">Analyze</button></div>
+        <p class="field-hint" id="source-hint">Analyze is optional. You can start the download right away.</p>
+        <p class="field-hint" id="analysis-access-note" role="status" hidden></p>
+        <div id="preview" class="preview" hidden><img id="thumbnail" alt="Video thumbnail" referrerpolicy="no-referrer"><div><h3 id="video-title"></h3><p id="video-meta"></p><span id="video-formats" class="format-badge"></span></div></div>
+      </section>
+      <section class="form-section" aria-labelledby="format-heading">
+        <div class="section-heading"><h2 id="format-heading">What do you want to download?</h2></div>
+        <div class="mode-switch" role="group" aria-label="Download type"><button id="video-mode" class="active" aria-pressed="true">Video + audio</button><button id="audio-mode" aria-pressed="false">Audio only</button><button id="post-mode" aria-pressed="false" hidden>Original post</button></div>
+        <div id="video-options" class="fields-two"><label>Resolution<select id="resolution"><option value="best">Highest available</option><option value="4320">Up to 8K · 4320p</option><option value="2160">Up to 4K · 2160p</option><option value="1440">Up to QHD · 1440p</option><option value="1080">Up to Full HD · 1080p</option><option value="720">Up to HD · 720p</option><option value="480">Up to 480p</option><option value="360">Up to 360p</option></select></label><label>Video format<select id="container"><option value="auto">Automatic</option><option value="mp4">MP4</option><option value="mkv">MKV</option><option value="webm">WebM</option></select></label></div>
+        <div id="audio-options" class="fields-two" hidden><label>Audio format<select id="audio-format"><option value="mp3">MP3</option><option value="m4a">M4A / AAC</option><option value="opus">Opus</option><option value="flac">FLAC</option><option value="wav">WAV</option><option value="best">Original · no conversion</option></select></label><label>Audio quality<select id="audio-quality"><option value="0">Best quality</option><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192">192 kbps</option><option value="128">128 kbps</option></select></label></div>
+        <p class="field-hint" id="format-hint">Downloads the best available quality up to the selected resolution.</p>
+        <details class="advanced"><summary>Advanced options <span>+</span></summary><div class="advanced-content"><label class="codec-field">Video codec<select id="codec"><option value="best">Best available</option><option value="h264">H.264 · widely compatible</option></select></label><div class="checks"><label><input id="metadata" type="checkbox" checked> Include metadata</label><label><input id="thumbnail-option" type="checkbox"> Save thumbnail</label><label><input id="subtitles" type="checkbox"> Download subtitles</label><label class="playlist-option"><input id="playlist" type="checkbox"> Download playlist</label></div><div class="fields-two"><label>Subtitle languages<input id="subtitle-langs" value="it,en" placeholder="it,en" maxlength="120"><small>Includes auto-generated subtitles when available.</small></label><label class="playlist-option">Playlist video limit<input id="playlist-limit" type="number" min="1" max="500" value="50"><small>Requires a playlist link.</small></label></div></div></details>
+      </section>
+      <section class="form-section clip-section" aria-labelledby="clip-heading">
+        <div class="section-heading"><h2 id="clip-heading">Clip range <span class="optional">optional</span></h2><button id="clear-trim" class="text-button" hidden>Clear</button></div>
+        <div class="trim-fields"><label for="trim-start">From<input id="trim-start" type="text" inputmode="decimal" placeholder="Start of video" autocomplete="off" spellcheck="false" aria-describedby="trim-hint trim-error"></label><span class="trim-arrow" aria-hidden="true">→</span><label for="trim-end">To<input id="trim-end" type="text" inputmode="decimal" placeholder="End of video" autocomplete="off" spellcheck="false" aria-describedby="trim-hint trim-error"></label></div>
+        <p class="clip-hint" id="trim-hint" aria-live="polite">Leave both fields blank to download the full video.</p>
+        <p class="field-hint time-help">Use seconds, MM:SS or HH:MM:SS, such as 90 or 01:30.</p>
+        <p id="trim-error" class="inline-error" role="alert" hidden></p>
+      </section>
+      <section class="form-section destination-section" id="settings" aria-labelledby="folder-heading">
+        <div class="section-heading"><h2 id="folder-heading">Save to</h2><button id="open-folder" class="text-button">Open folder ↗</button></div>
+        <label class="sr-only" for="download-dir">Download folder</label><div class="folder-row"><input id="download-dir" placeholder="Download folder path" spellcheck="false"><button id="choose-folder" class="secondary" title="Choose folder">Choose folder</button></div><span id="destination" class="sr-only">Downloads folder</span>
+      </section>
+      <section class="form-section access-section" aria-labelledby="access-heading">
+        <div class="section-heading"><h2 id="access-heading">Access</h2></div>
+        <label class="sr-only" for="cookie-source">Access</label><select id="cookie-source"><option value="none">No cookies</option><option value="chrome">Use Chrome cookies</option><option value="edge">Use Edge cookies</option><option value="firefox">Use Firefox cookies</option><option value="file">Use a cookies.txt file</option></select>
+        <div id="cookie-file-field" hidden>
+          <label id="cookie-file-label" for="cookie-file">Path to cookies.txt</label>
+          <div class="folder-row">
+            <input id="cookie-file" placeholder="C:\path\cookies.txt" spellcheck="false" aria-describedby="cookie-hint cookie-file-error">
+            <button id="choose-cookie-file" class="secondary" type="button" aria-label="Browse for a cookies.txt file">Browse…</button>
+          </div>
+          <p id="cookie-file-error" class="inline-error" role="alert" hidden></p>
+        </div>
+        <p class="field-hint" id="cookie-hint">For public content, try without cookies.</p>
+      </section>
+      <div class="download-bottom"><button id="download-button" class="primary">Start download <span aria-hidden="true">↓</span></button><p class="tiny-note" id="preferences-note">Format, folder and cookie settings carry over to your next download. The clip range applies to this video only.</p><p class="tiny-note">Downloads continue if you close this tab and keep Chrome open.</p></div>
+    </section>
+    <section class="queue-section" id="queue" aria-labelledby="queue-heading"><div class="queue-heading"><div><h2 id="queue-heading">Download queue <span id="jobs-total">0</span></h2><p><span id="queue-count">0</span> active · one download at a time.</p></div><button id="refresh-jobs" class="text-button">↻ Refresh</button></div><div id="jobs" class="jobs"><div class="empty-state"><div class="empty-icon">↓</div><h3>No downloads yet.</h3><p>Add your first download above.</p></div></div></section>
+    <footer class="page-footer"><details class="engine-details"><summary>Local helper and versions <span>+</span></summary><div class="tools-panel"><div class="tools-heading"><span>Social Download · v1.4.1</span><button id="refresh-tools" class="text-button">Check again ↻</button></div><div class="tool-row"><span><i id="ytdlp-dot"></i> yt-dlp</span><span id="ytdlp-version">—</span></div><div class="tool-row"><span><i id="gallerydl-dot"></i> gallery-dl</span><span id="gallerydl-version">—</span></div><div class="tool-row"><span><i id="ffmpeg-dot"></i> FFmpeg</span><span id="ffmpeg-version">—</span></div><div class="tool-row"><span><i id="node-dot"></i> JavaScript runtime</span><span id="node-version">—</span></div><p>Downloads and conversions run on your PC.</p></div></details></footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="sources.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
